@@ -1,152 +1,527 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohammad Hossein Deghani | Software Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#172033;--muted:#65718a;--accent:#6652d9;--line:#e4e8f0;--soft:#f4f5fa}
+:root{
+  --ink:#172033; --muted:#65718a; --accent:#6652d9; --line:#e4e8f0;
+  --soft:#f4f5fa; --bg:#e9ecf3; --sheet:#fff; --link:#5141bd;
+  --body:#3e4960; --shadow:#202a4022; --pill:#ffffff;
+}
+[data-theme="dark"]{
+  --ink:#e8ecf5; --muted:#9aa5bd; --accent:#8b7ff0; --line:#2a3244;
+  --soft:#1a2030; --bg:#0b0f17; --sheet:#161b26; --link:#a99cff;
+  --body:#c2cadb; --shadow:#00000080; --pill:#1a2030;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#e9ecf3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.48}
-.sheet{width:210mm;min-height:297mm;margin:28px auto;background:#fff;box-shadow:0 8px 35px #202a4022;display:grid;grid-template-columns:31% 69%}
-.sidebar{background:var(--soft);padding:26px 21px}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:Arial,Helvetica,sans-serif; line-height:1.48;
+  transition:background .3s ease,color .3s ease;
+  padding-bottom:40px;
+}
+html[lang="fa"] body, html[lang="ar"] body{
+  font-family:"Vazirmatn",Tahoma,"Segoe UI",Arial,sans-serif;
+}
+html[lang="fa"] .sheet *, html[lang="ar"] .sheet *{
+  letter-spacing:0 !important; text-transform:none !important;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar{
+  position:fixed; top:14px; inset-inline-end:14px; z-index:100;
+  display:flex; gap:6px; align-items:center;
+  background:var(--pill); border:1px solid var(--line);
+  border-radius:999px; padding:5px;
+  box-shadow:0 6px 22px var(--shadow);
+  transition:background .3s ease,border-color .3s ease;
+}
+.toolbar button, .toolbar select{
+  border:0; background:transparent; color:var(--ink);
+  font-size:13px; font-family:inherit; cursor:pointer;
+  border-radius:999px; padding:7px 11px;
+  transition:background .2s;
+}
+.toolbar button:hover, .toolbar select:hover{background:var(--soft)}
+.toolbar button{font-size:15px; line-height:1}
+
+/* ---------- Sheet ---------- */
+.sheet{
+  width:210mm; min-height:297mm; margin:28px auto;
+  background:var(--sheet); box-shadow:0 8px 35px var(--shadow);
+  display:grid; grid-template-columns:31% 69%;
+  border-radius:8px; overflow:hidden;
+  transition:background .3s ease;
+}
+.sidebar{background:var(--soft); padding:26px 21px; transition:background .3s ease}
 .main{padding:29px 29px 25px}
-.photo-wrap{width:132px;height:150px;margin:0 auto 18px;border-radius:12px;overflow:hidden;background:#dfe3ed;border:3px solid white;display:flex;align-items:center;justify-content:center}
-.photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
-h1{font-size:27px;line-height:1.12;margin:0 0 7px;letter-spacing:-.4px}
-.role{font-size:14px;color:var(--accent);font-weight:700;margin-bottom:16px}
-.intro{font-size:12.2px;color:#3e4960;margin:0 0 18px}
-h2{font-size:12.5px;text-transform:uppercase;letter-spacing:1.05px;color:var(--accent);margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+
+/* ---------- Photo ---------- */
+.photo-wrap{
+  width:132px; height:150px; margin:0 auto 18px;
+  border-radius:12px; overflow:hidden; background:var(--line);
+  border:3px solid var(--sheet);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; transition:background .3s,border-color .3s;
+}
+.photo-wrap img{width:100%; height:100%; object-fit:cover; display:block}
+.photo-wrap.no-photo::after{
+  content:"MHD"; font-size:26px; font-weight:700; color:var(--accent);
+}
+
+/* ---------- Typography ---------- */
+h1{font-size:27px; line-height:1.12; margin:0 0 7px; letter-spacing:-.4px}
+.role{font-size:14px; color:var(--accent); font-weight:700; margin-bottom:16px}
+.intro{font-size:12.2px; color:var(--body); margin:0 0 18px}
+h2{
+  font-size:12.5px; text-transform:uppercase; letter-spacing:1.05px;
+  color:var(--accent); margin:18px 0 8px; padding-bottom:5px;
+  border-bottom:1px solid var(--line);
+}
 .sidebar h2{margin-top:16px}
 p{margin:0 0 7px}
-.small{font-size:10.8px;color:#455169;overflow-wrap:anywhere}
+.small{font-size:10.8px; color:var(--body); overflow-wrap:anywhere}
 .contact-item{margin-bottom:8px}
-.contact-item strong{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.7px;color:#778198;margin-bottom:2px}
-.skill-group{margin-bottom:9px}
-.skill-group strong{font-size:10.8px;display:block;margin-bottom:2px}
-.skill-group p{font-size:10.7px;color:#455169}
-ul{padding-left:16px;margin:4px 0 8px}
-li{font-size:10.8px;margin:0 0 3px;color:#3e4960}
-.section{margin-bottom:12px}
-.section h3{font-size:13px;margin:0 0 2px}
-.meta{font-size:10.4px;color:var(--muted);font-weight:700;margin-bottom:5px}
-.project{margin-bottom:10px}
-.project p,.section p{font-size:10.9px;color:#3e4960}
-a{color:#5141bd;text-decoration:none;overflow-wrap:anywhere}
-.note{font-size:9px;color:#788298;margin-top:12px}
-@media(max-width:850px){
- .sheet{width:100%;min-height:0;margin:0;grid-template-columns:1fr}
- .sidebar{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
- .photo-wrap{grid-column:1/-1}
- .main{padding:22px}
+.contact-item strong{
+  display:block; font-size:9.5px; text-transform:uppercase;
+  letter-spacing:.7px; color:var(--muted); margin-bottom:2px;
 }
-@page{size:A4;margin:0}
+.skill-group{margin-bottom:9px}
+.skill-group strong{font-size:10.8px; display:block; margin-bottom:2px}
+.skill-group p{font-size:10.7px; color:var(--body)}
+ul{padding-left:16px; margin:4px 0 8px}
+html[dir="rtl"] ul{padding-left:0; padding-right:16px}
+li{font-size:10.8px; margin:0 0 3px; color:var(--body)}
+.section{margin-bottom:12px}
+.section h3{font-size:13px; margin:0 0 2px}
+.meta{font-size:10.4px; color:var(--muted); font-weight:700; margin-bottom:5px}
+
+/* ---------- Projects ---------- */
+.project{
+  margin-bottom:12px;
+  padding-inline-start:12px;
+  border-inline-start:2px solid var(--accent);
+  padding-bottom:4px;
+}
+.project p, .section p{font-size:10.9px; color:var(--body)}
+
+/* ---------- Links (keep colored) ---------- */
+a{
+  color:var(--link); text-decoration:none;
+  overflow-wrap:anywhere; transition:opacity .2s;
+}
+a:hover{text-decoration:underline; opacity:.85}
+
+.note{font-size:9px; color:var(--muted); margin-top:12px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:850px){
+  .sheet{
+    width:100%; min-height:0; margin:0;
+    grid-template-columns:1fr; border-radius:0;
+  }
+  .sidebar{display:block; padding:22px 20px}
+  .main{padding:22px}
+  .toolbar{top:8px; inset-inline-end:8px}
+}
+
+/* ---------- Print ---------- */
+@page{size:A4; margin:0}
 @media print{
- body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .sheet{width:210mm;min-height:297mm;margin:0;box-shadow:none;page-break-after:avoid}
- .sidebar{padding:24px 19px}
- .main{padding:26px 27px}
- a{color:inherit}
+  :root, html[data-theme="dark"]{
+    --ink:#172033; --muted:#65718a; --accent:#6652d9; --line:#e4e8f0;
+    --soft:#f4f5fa; --bg:#fff; --sheet:#fff; --link:#5141bd;
+    --body:#3e4960; --shadow:transparent; --pill:#fff;
+  }
+  body{
+    background:#fff; padding-bottom:0;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .toolbar{display:none}
+  .sheet{
+    width:210mm; min-height:297mm; margin:0;
+    box-shadow:none; page-break-after:avoid; border-radius:0;
+  }
+  .sidebar{padding:24px 19px}
+  .main{padding:26px 27px}
 }
 </style>
 </head>
 <body>
+
+<!-- Toolbar: Theme + Language -->
+<div class="toolbar">
+  <button id="themeToggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+  <select id="langSelect" aria-label="Language">
+    <option value="en">English</option>
+    <option value="fa">فارسی</option>
+    <option value="ar">العربية</option>
+  </select>
+</div>
+
 <div class="sheet">
-<aside class="sidebar">
-<div>
-<div class="photo-wrap">
-<img src="./profile.jpg" alt="Mohammad Hossein Deghani">
-</div>
-<h2>Contact</h2>
-<div class="contact-item"><strong>Email</strong><div class="small">ho3ein696h@gmail.com</div></div>
-<div class="contact-item"><strong>Phone</strong><div class="small">Available on request</div></div>
-<div class="contact-item"><strong>Location</strong><div class="small">Khorramabad, Iran</div></div>
-<div class="contact-item"><strong>Portfolio</strong><div class="small"><a href="https://pluginnowea.ir/products/">pluginnowea.ir/products</a></div></div>
-<div class="contact-item"><strong>GitHub</strong><div class="small"><a href="https://github.com/pluginNOWea">github.com/pluginNOWea</a></div></div>
-<div class="contact-item"><strong>LinkedIn</strong><div class="small"><a href="https://www.linkedin.com/in/mohammad-hossein-deghani696/">linkedin.com/in/mohammad-hossein-deghani696</a></div></div>
-<div class="contact-item"><strong>Instagram</strong><div class="small"><a href="https://www.instagram.com/pluginova_official/">@pluginova_official</a></div></div>
-</div>
-<div>
-<h2>Technical Skills</h2>
-<div class="skill-group"><strong>Mobile Development</strong><p>Java · Android SDK · XML Views · Android Studio</p></div>
-<div class="skill-group"><strong>Backend &amp; Data</strong><p>PHP · MySQL · SQLite · REST APIs · JSON</p></div>
-<div class="skill-group"><strong>Other</strong><p>Git · HTTP · Debugging · App Publishing</p></div>
-<h2>Core Strengths</h2>
-<ul><li>Self-directed learning</li><li>Independent product development</li><li>Problem solving and debugging</li><li>End-to-end app development</li></ul>
-<h2>Languages</h2>
-<p class="small"><b>Persian:</b> Native</p>
-<p class="small"><b>English:</b> Basic (self-assessed)</p>
-<p class="small"><b>Turkish:</b> Not specified</p>
-</div>
-</aside>
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div>
+      <div class="photo-wrap" id="photoWrap">
+        <img src="./profile.jpg" alt="Mohammad Hossein Deghani"
+             onerror="this.remove();document.getElementById('photoWrap').classList.add('no-photo')">
+      </div>
 
-<main class="main">
-<h1>Mohammad Hossein Deghani</h1>
-<div class="role">Self-Taught Android &amp; Software Developer</div>
-<p class="intro">A self-taught, achievement-oriented software developer focused on building practical Android products with Java and XML. I have independently taken software projects from idea to implementation, publication and ongoing improvement. My published work and project portfolio demonstrate persistence, ownership, problem-solving ability and a strong commitment to delivering real products.</p>
+      <h2 data-i18n="contact">Contact</h2>
+      <div class="contact-item">
+        <strong data-i18n="email">Email</strong>
+        <div class="small">ho3ein696h@gmail.com</div>
+      </div>
+      <div class="contact-item">
+        <strong data-i18n="phone">Phone</strong>
+        <div class="small" data-i18n="phone_val">Available on request</div>
+      </div>
+      <div class="contact-item">
+        <strong data-i18n="location">Location</strong>
+        <div class="small" data-i18n="location_val">Khorramabad, Iran</div>
+      </div>
+      <div class="contact-item">
+        <strong data-i18n="portfolio">Portfolio</strong>
+        <div class="small"><a href="https://pluginnowea.ir/products/">pluginnowea.ir/products</a></div>
+      </div>
+      <div class="contact-item">
+        <strong data-i18n="github">GitHub</strong>
+        <div class="small"><a href="https://github.com/pluginNOWea">github.com/pluginNOWea</a></div>
+      </div>
+      <div class="contact-item">
+        <strong data-i18n="linkedin">LinkedIn</strong>
+        <div class="small"><a href="https://www.linkedin.com/in/mohammad-hossein-deghani696/">linkedin.com/in/mohammad-hossein-deghani696</a></div>
+      </div>
+      <div class="contact-item">
+        <strong data-i18n="instagram">Instagram</strong>
+        <div class="small"><a href="https://www.instagram.com/pluginova_official/">@pluginova_official</a></div>
+      </div>
+    </div>
 
-<section class="section">
-<h2>Professional Profile</h2>
-<p>I am a self-taught software developer who has built practical skills through independent learning, consistent practice and delivering real applications. I developed my skills without formal university education by researching technical challenges, writing code, testing solutions and continuously improving my products. I take ownership of my work, turn ideas into functioning software and use published products to demonstrate my abilities.</p>
-</section>
+    <div>
+      <h2 data-i18n="skills">Technical Skills</h2>
+      <div class="skill-group">
+        <strong data-i18n="mobile">Mobile Development</strong>
+        <p data-i18n="mobile_val">Java · Android SDK · XML Views · Android Studio</p>
+      </div>
+      <div class="skill-group">
+        <strong data-i18n="backend">Backend &amp; Data</strong>
+        <p data-i18n="backend_val">PHP · MySQL · SQLite · REST APIs · JSON</p>
+      </div>
+      <div class="skill-group">
+        <strong data-i18n="other">Other</strong>
+        <p data-i18n="other_val">Git · HTTP · Debugging · App Publishing</p>
+      </div>
 
-<section class="section">
-<h2>Selected Projects</h2>
-<div class="project">
-<h3>DNS Changer <span class="meta">· Published Android Application</span></h3>
-<div class="meta">Java · Android SDK · XML</div>
-<p>Developed and maintained an Android DNS changer application. Worked on the user interface, connection flow, performance improvements and release updates, and managed app publishing through an Android marketplace.</p>
-<p><a href="https://myket.ir/app/com.example.dnschanger2026Changer2026">View DNS Changer on Myket</a></p>
+      <h2 data-i18n="strengths">Core Strengths</h2>
+      <ul>
+        <li data-i18n="strength1">Self-directed learning</li>
+        <li data-i18n="strength2">Independent product development</li>
+        <li data-i18n="strength3">Problem solving and debugging</li>
+        <li data-i18n="strength4">End-to-end app development</li>
+      </ul>
+
+      <h2 data-i18n="languages">Languages</h2>
+      <p class="small"><b data-i18n="lang_persian_label">Persian:</b> <span data-i18n="lang_persian_val">Native</span></p>
+      <p class="small"><b data-i18n="lang_english_label">English:</b> <span data-i18n="lang_english_val">Basic (self-assessed)</span></p>
+      <p class="small"><b data-i18n="lang_turkish_label">Turkish:</b> <span data-i18n="lang_turkish_val">Not specified</span></p>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <h1 data-i18n="name">Mohammad Hossein Deghani</h1>
+    <div class="role" data-i18n="role">Self-Taught Android &amp; Software Developer</div>
+    <p class="intro" data-i18n="intro">A self-taught, achievement-oriented software developer focused on building practical Android products with Java and XML. I have independently taken software projects from idea to implementation, publication and ongoing improvement. My published work and project portfolio demonstrate persistence, ownership, problem-solving ability and a strong commitment to delivering real products.</p>
+
+    <section class="section">
+      <h2 data-i18n="profile_title">Professional Profile</h2>
+      <p data-i18n="profile_body">I am a self-taught software developer who has built practical skills through independent learning, consistent practice and delivering real applications. I developed my skills without formal university education by researching technical challenges, writing code, testing solutions and continuously improving my products. I take ownership of my work, turn ideas into functioning software and use published products to demonstrate my abilities.</p>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="projects_title">Selected Projects</h2>
+
+      <div class="project">
+        <h3>
+          <span data-i18n="proj1_title">DNS Changer</span>
+          <span class="meta" data-i18n="proj1_tag">· Published Android Application</span>
+        </h3>
+        <div class="meta" data-i18n="proj1_meta">Java · Android SDK · XML</div>
+        <p data-i18n="proj1_body">Developed and maintained an Android DNS changer application. Worked on the user interface, connection flow, performance improvements and release updates, and managed app publishing through an Android marketplace.</p>
+        <p><a href="https://myket.ir/app/com.example.dnschanger2026Changer2026" data-i18n="proj1_link">View DNS Changer on Myket</a></p>
+      </div>
+
+      <div class="project">
+        <h3>
+          <span data-i18n="proj2_title">WhatsChat</span>
+          <span class="meta" data-i18n="proj2_tag">· Published / Maintained Project</span>
+        </h3>
+        <div class="meta" data-i18n="proj2_meta">Android · Java · XML · PHP · MySQL</div>
+        <p data-i18n="proj2_body">Developed a social and chat application with user profiles and interaction features. Built and integrated backend functionality using PHP, MySQL and API endpoints, and worked on account flows, chat-related features, virtual coins and ongoing maintenance.</p>
+        <p><a href="https://pluginnowea.ir/products/" data-i18n="proj2_link">Portfolio and project evidence</a></p>
+      </div>
+
+      <div class="project">
+        <h3>
+          <span data-i18n="proj3_title">Qoiz</span>
+          <span class="meta" data-i18n="proj3_tag">· In Development</span>
+        </h3>
+        <div class="meta" data-i18n="proj3_meta">Android · Java · PHP · MySQL · REST API</div>
+        <p data-i18n="proj3_body">Building a quiz and competition platform with leagues, leaderboards and question-based challenges. Developing Android client features and integrating them with a PHP/MySQL backend, including competition management, user groups and multiplayer question-battle concepts.</p>
+        <p><a href="https://pluginnowea.ir/products/" data-i18n="proj3_link">Portfolio and project evidence</a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="work_title">Work Experience</h2>
+      <h3 data-i18n="work_role">Independent Software Developer · Self-Employed</h3>
+      <div class="meta" data-i18n="work_meta">December 2023 – Present · Independent Product Development</div>
+      <ul>
+        <li data-i18n="work_li1">Design, develop, test and maintain Android applications using Java and XML layouts.</li>
+        <li data-i18n="work_li2">Develop backend services and data integrations using PHP, MySQL and REST APIs.</li>
+        <li data-i18n="work_li3">Research technical solutions independently and continuously improve existing products.</li>
+        <li data-i18n="work_li4">Handle product implementation, troubleshooting, releases and ongoing maintenance.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="edu_title">Education</h2>
+      <h3 data-i18n="edu_degree">High School Diploma – Experimental Sciences</h3>
+      <div class="meta" data-i18n="edu_meta">2018 – 2022 · Imam Khomeini High School · Iran</div>
+      <p data-i18n="edu_body">Completed secondary education in the Experimental Sciences track.</p>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="evidence_title">Portfolio &amp; Project Evidence</h2>
+      <p data-i18n="evidence_body">My portfolio website contains information about the projects and digital products I have developed.</p>
+      <ul>
+        <li><a href="https://pluginnowea.ir/products/" data-i18n="evidence_li1">Complete portfolio – Plugin Nova</a></li>
+        <li><a href="https://myket.ir/app/com.example.dnschanger2026Changer2026" data-i18n="evidence_li2">DNS Changer – Myket listing</a></li>
+        <li><a href="https://github.com/pluginNOWea/mohammad-hossein-deghani" data-i18n="evidence_li3">GitHub profile repository</a></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2 data-i18n="objective_title">Professional Objective</h2>
+      <p data-i18n="objective_body">Seeking opportunities to contribute to software and technology projects in an international environment, collaborate with development teams and continue building useful digital products.</p>
+    </section>
+
+    <p class="note" data-i18n="note">Professional CV · Please ensure all personal details and project statuses are accurate before submitting.</p>
+  </main>
 </div>
-<div class="project">
-<h3>WhatsChat <span class="meta">· Published / Maintained Project</span></h3>
-<div class="meta">Android · Java · XML · PHP · MySQL</div>
-<p>Developed a social and chat application with user profiles and interaction features. Built and integrated backend functionality using PHP, MySQL and API endpoints, and worked on account flows, chat-related features, virtual coins and ongoing maintenance.</p>
-<p><a href="https://pluginnowea.ir/products/">Portfolio and project evidence</a></p>
-</div>
-<div class="project">
-<h3>Qoiz <span class="meta">· In Development</span></h3>
-<div class="meta">Android · Java · PHP · MySQL · REST API</div>
-<p>Building a quiz and competition platform with leagues, leaderboards and question-based challenges. Developing Android client features and integrating them with a PHP/MySQL backend, including competition management, user groups and multiplayer question-battle concepts.</p>
-<p><a href="https://pluginnowea.ir/products/">Portfolio and project evidence</a></p>
-</div>
-</section>
 
-<section class="section">
-<h2>Work Experience</h2>
-<h3>Independent Software Developer · Self-Employed</h3>
-<div class="meta">December 2023 – Present · Independent Product Development</div>
-<ul>
-<li>Design, develop, test and maintain Android applications using Java and XML layouts.</li>
-<li>Develop backend services and data integrations using PHP, MySQL and REST APIs.</li>
-<li>Research technical solutions independently and continuously improve existing products.</li>
-<li>Handle product implementation, troubleshooting, releases and ongoing maintenance.</li>
-</ul>
-</section>
+<script>
+/* ================== i18n DICTIONARY ================== */
+const i18n = {
+  en: {
+    contact:"Contact", email:"Email", phone:"Phone", phone_val:"Available on request",
+    location:"Location", location_val:"Khorramabad, Iran",
+    portfolio:"Portfolio", github:"GitHub", linkedin:"LinkedIn", instagram:"Instagram",
+    skills:"Technical Skills",
+    mobile:"Mobile Development", mobile_val:"Java · Android SDK · XML Views · Android Studio",
+    backend:"Backend & Data", backend_val:"PHP · MySQL · SQLite · REST APIs · JSON",
+    other:"Other", other_val:"Git · HTTP · Debugging · App Publishing",
+    strengths:"Core Strengths",
+    strength1:"Self-directed learning", strength2:"Independent product development",
+    strength3:"Problem solving and debugging", strength4:"End-to-end app development",
+    languages:"Languages",
+    lang_persian_label:"Persian:", lang_persian_val:"Native",
+    lang_english_label:"English:", lang_english_val:"Basic (self-assessed)",
+    lang_turkish_label:"Turkish:", lang_turkish_val:"Not specified",
+    name:"Mohammad Hossein Deghani",
+    role:"Self-Taught Android & Software Developer",
+    intro:"A self-taught, achievement-oriented software developer focused on building practical Android products with Java and XML. I have independently taken software projects from idea to implementation, publication and ongoing improvement. My published work and project portfolio demonstrate persistence, ownership, problem-solving ability and a strong commitment to delivering real products.",
+    profile_title:"Professional Profile",
+    profile_body:"I am a self-taught software developer who has built practical skills through independent learning, consistent practice and delivering real applications. I developed my skills without formal university education by researching technical challenges, writing code, testing solutions and continuously improving my products. I take ownership of my work, turn ideas into functioning software and use published products to demonstrate my abilities.",
+    projects_title:"Selected Projects",
+    proj1_title:"DNS Changer", proj1_tag:"· Published Android Application",
+    proj1_meta:"Java · Android SDK · XML",
+    proj1_body:"Developed and maintained an Android DNS changer application. Worked on the user interface, connection flow, performance improvements and release updates, and managed app publishing through an Android marketplace.",
+    proj1_link:"View DNS Changer on Myket",
+    proj2_title:"WhatsChat", proj2_tag:"· Published / Maintained Project",
+    proj2_meta:"Android · Java · XML · PHP · MySQL",
+    proj2_body:"Developed a social and chat application with user profiles and interaction features. Built and integrated backend functionality using PHP, MySQL and API endpoints, and worked on account flows, chat-related features, virtual coins and ongoing maintenance.",
+    proj2_link:"Portfolio and project evidence",
+    proj3_title:"Qoiz", proj3_tag:"· In Development",
+    proj3_meta:"Android · Java · PHP · MySQL · REST API",
+    proj3_body:"Building a quiz and competition platform with leagues, leaderboards and question-based challenges. Developing Android client features and integrating them with a PHP/MySQL backend, including competition management, user groups and multiplayer question-battle concepts.",
+    proj3_link:"Portfolio and project evidence",
+    work_title:"Work Experience",
+    work_role:"Independent Software Developer · Self-Employed",
+    work_meta:"December 2023 – Present · Independent Product Development",
+    work_li1:"Design, develop, test and maintain Android applications using Java and XML layouts.",
+    work_li2:"Develop backend services and data integrations using PHP, MySQL and REST APIs.",
+    work_li3:"Research technical solutions independently and continuously improve existing products.",
+    work_li4:"Handle product implementation, troubleshooting, releases and ongoing maintenance.",
+    edu_title:"Education",
+    edu_degree:"High School Diploma – Experimental Sciences",
+    edu_meta:"2018 – 2022 · Imam Khomeini High School · Iran",
+    edu_body:"Completed secondary education in the Experimental Sciences track.",
+    evidence_title:"Portfolio & Project Evidence",
+    evidence_body:"My portfolio website contains information about the projects and digital products I have developed.",
+    evidence_li1:"Complete portfolio – Plugin Nova",
+    evidence_li2:"DNS Changer – Myket listing",
+    evidence_li3:"GitHub profile repository",
+    objective_title:"Professional Objective",
+    objective_body:"Seeking opportunities to contribute to software and technology projects in an international environment, collaborate with development teams and continue building useful digital products.",
+    note:"Professional CV · Please ensure all personal details and project statuses are accurate before submitting."
+  },
 
-<section class="section">
-<h2>Education</h2>
-<h3>High School Diploma – Experimental Sciences</h3>
-<div class="meta">2018 – 2022 · Imam Khomeini High School · Iran</div>
-<p>Completed secondary education in the Experimental Sciences track.</p>
-</section>
+  fa: {
+    contact:"تماس", email:"ایمیل", phone:"تلفن", phone_val:"به درخواست ارائه می‌شود",
+    location:"موقعیت", location_val:"خرم‌آباد، ایران",
+    portfolio:"نمونه‌کارها", github:"گیت‌هاب", linkedin:"لینکدین", instagram:"اینستاگرام",
+    skills:"مهارت‌های فنی",
+    mobile:"توسعه موبایل", mobile_val:"جاوا · Android SDK · XML Views · Android Studio",
+    backend:"بک‌اند و داده", backend_val:"PHP · MySQL · SQLite · REST APIs · JSON",
+    other:"سایر", other_val:"Git · HTTP · اشکال‌زدایی · انتشار اپلیکیشن",
+    strengths:"نقاط قوت اصلی",
+    strength1:"یادگیری خودمحور", strength2:"توسعه مستقل محصول",
+    strength3:"حل مسئله و اشکال‌زدایی", strength4:"توسعه کامل اپلیکیشن",
+    languages:"زبان‌ها",
+    lang_persian_label:"فارسی:", lang_persian_val:"بومی",
+    lang_english_label:"انگلیسی:", lang_english_val:"پایه (خودارزیابی)",
+    lang_turkish_label:"ترکی:", lang_turkish_val:"نامشخص",
+    name:"محمدحسین دهقانی",
+    role:"توسعه‌دهنده خودآموز اندروید و نرم‌افزار",
+    intro:"توسعه‌دهنده نرم‌افزار خودآموز و موفق‌گرا با تمرکز بر ساخت محصولات کاربردی اندروید با جاوا و XML. من پروژه‌های نرم‌افزاری را به‌صورت مستقل از ایده تا پیاده‌سازی، انتشار و بهبود مستمر پیش برده‌ام. کارهای منتشرشده و نمونه‌کارهای من نشان‌دهنده پشتکار، مالکیت کار، توانایی حل مسئله و تعهد قوی به ارائه محصولات واقعی است.",
+    profile_title:"پروفایل حرفه‌ای",
+    profile_body:"من یک توسعه‌دهنده نرم‌افزار خودآموز هستم که مهارت‌های عملی را از طریق یادگیری مستقل، تمرین مستمر و ارائه اپلیکیشن‌های واقعی ساخته‌ام. مهارت‌های خود را بدون تحصیلات دانشگاهی رسمی، از طریق پژوهش در چالش‌های فنی، نوشتن کد، آزمایش راه‌حل‌ها و بهبود مستمر محصولاتم توسعه دادم. من مالکیت کار خود را می‌پذیرم، ایده‌ها را به نرم‌افزار کارآمد تبدیل می‌کنم و از محصولات منتشرشده برای نشان دادن توانایی‌هایم استفاده می‌کنم.",
+    projects_title:"پروژه‌های منتخب",
+    proj1_title:"DNS Changer", proj1_tag:"· اپلیکیشن منتشرشده اندروید",
+    proj1_meta:"جاوا · Android SDK · XML",
+    proj1_body:"یک اپلیکیشن تغییر DNS اندروید را توسعه و نگهداری کردم. روی رابط کاربری، جریان اتصال، بهبود عملکرد و به‌روزرسانی‌های انتشار کار کردم و انتشار اپلیکیشن را از طریق یک فروشگاه اندرویدی مدیریت کردم.",
+    proj1_link:"مشاهده DNS Changer در مایکت",
+    proj2_title:"WhatsChat", proj2_tag:"· پروژه منتشرشده / در حال نگهداری",
+    proj2_meta:"اندروید · جاوا · XML · PHP · MySQL",
+    proj2_body:"یک اپلیکیشن اجتماعی و چت با پروفایل کاربران و قابلیت‌های تعامل توسعه دادم. قابلیت‌های بک‌اند را با PHP، MySQL و نقاط انتهایی API ساختم و یکپارچه کردم و روی جریان‌های حساب کاربری، ویژگی‌های مرتبط با چت، سکه‌های مجازی و نگهداری مستمر کار کردم.",
+    proj2_link:"نمونه‌کارها و مستندات پروژه",
+    proj3_title:"Qoiz", proj3_tag:"· در حال توسعه",
+    proj3_meta:"اندروید · جاوا · PHP · MySQL · REST API",
+    proj3_body:"در حال ساخت یک پلتفرم آزمون و مسابقه با لیگ‌ها، جدول‌های امتیاز و چالش‌های مبتنی بر سؤال هستم. ویژگی‌های کلاینت اندروید را توسعه می‌دهم و با بک‌اند PHP/MySQL یکپارچه می‌کنم، از جمله مدیریت مسابقات، گروه‌های کاربری و مفاهیم نبرد سؤالی چندنفره.",
+    proj3_link:"نمونه‌کارها و مستندات پروژه",
+    work_title:"سابقه کاری",
+    work_role:"توسعه‌دهنده مستقل نرم‌افزار · خوداشتغال",
+    work_meta:"دسامبر ۲۰۲۳ – تاکنون · توسعه مستقل محصول",
+    work_li1:"طراحی، توسعه، آزمایش و نگهداری اپلیکیشن‌های اندروید با جاوا و چیدمان‌های XML.",
+    work_li2:"توسعه سرویس‌های بک‌اند و یکپارچه‌سازی داده‌ها با PHP، MySQL و REST APIs.",
+    work_li3:"پژوهش مستقل راه‌حل‌های فنی و بهبود مستمر محصولات موجود.",
+    work_li4:"مدیریت پیاده‌سازی محصول، عیب‌یابی، انتشار و نگهداری مستمر.",
+    edu_title:"تحصیلات",
+    edu_degree:"دیپلم دبیرستان – علوم تجربی",
+    edu_meta:"۲۰۱۸ – ۲۰۲۲ · دبیرستان امام خمینی · ایران",
+    edu_body:"تحصیلات متوسطه را در رشته علوم تجربی به پایان رساندم.",
+    evidence_title:"نمونه‌کارها و مستندات پروژه",
+    evidence_body:"وب‌سایت نمونه‌کارهای من شامل اطلاعات پروژه‌ها و محصولات دیجیتالی است که توسعه داده‌ام.",
+    evidence_li1:"نمونه‌کارهای کامل – Plugin Nova",
+    evidence_li2:"DNS Changer – صفحه مایکت",
+    evidence_li3:"مخزن پروفایل گیت‌هاب",
+    objective_title:"هدف حرفه‌ای",
+    objective_body:"به دنبال فرصت‌هایی برای مشارکت در پروژه‌های نرم‌افزاری و فناوری در محیطی بین‌المللی، همکاری با تیم‌های توسعه و ادامه ساخت محصولات دیجیتال مفید هستم.",
+    note:"رزومه حرفه‌ای · لطفاً پیش از ارسال، صحت تمام جزئیات شخصی و وضعیت پروژه‌ها را بررسی کنید."
+  },
 
-<section class="section">
-<h2>Portfolio &amp; Project Evidence</h2>
-<p>My portfolio website contains information about the projects and digital products I have developed.</p>
-<ul>
-<li><a href="https://pluginnowea.ir/products/">Complete portfolio – Plugin Nova</a></li>
-<li><a href="https://myket.ir/app/com.example.dnschanger2026Changer2026">DNS Changer – Myket listing</a></li>
-<li><a href="https://github.com/pluginNOWea/mohammad-hossein-deghani">GitHub profile repository</a></li>
-</ul>
-</section>
+  ar: {
+    contact:"تواصل", email:"البريد الإلكتروني", phone:"الهاتف", phone_val:"متاح عند الطلب",
+    location:"الموقع", location_val:"خرم آباد، إيران",
+    portfolio:"الأعمال", github:"جيت هاب", linkedin:"لينكدإن", instagram:"إنستغرام",
+    skills:"المهارات التقنية",
+    mobile:"تطوير الجوال", mobile_val:"Java · Android SDK · XML Views · Android Studio",
+    backend:"الخلفية والبيانات", backend_val:"PHP · MySQL · SQLite · REST APIs · JSON",
+    other:"أخرى", other_val:"Git · HTTP · تصحيح الأخطاء · نشر التطبيقات",
+    strengths:"نقاط القوة الأساسية",
+    strength1:"التعلم الذاتي", strength2:"تطوير المنتجات بشكل مستقل",
+    strength3:"حل المشكلات وتصحيح الأخطاء", strength4:"تطوير التطبيقات من البداية للنهاية",
+    languages:"اللغات",
+    lang_persian_label:"الفارسية:", lang_persian_val:"اللغة الأم",
+    lang_english_label:"الإنجليزية:", lang_english_val:"أساسي (تقييم ذاتي)",
+    lang_turkish_label:"التركية:", lang_turkish_val:"غير محدد",
+    name:"محمد حسين دهقاني",
+    role:"مطور أندرويد وبرمجيات عصامي",
+    intro:"مطور برمجيات عصامي موجه نحو الإنجاز، يركز على بناء منتجات أندرويد عملية باستخدام Java وXML. لقد أخذت مشاريع البرمجيات بشكل مستقل من الفكرة إلى التنفيذ والنشر والتحسين المستمر. أعمالي المنشورة ومحفظة مشاريعي تُظهر المثابرة والملكية والقدرة على حل المشكلات والالتزام القوي بتقديم منتجات حقيقية.",
+    profile_title:"الملف المهني",
+    profile_body:"أنا مطور برمجيات عصامي بنيت مهارات عملية من خلال التعلم المستقل والممارسة المستمرة وتقديم تطبيقات حقيقية. طورت مهاراتي دون تعليم جامعي رسمي من خلال البحث في التحديات التقنية وكتابة الأكواد واختبار الحلول والتحسين المستمر لمنتجاتي. أتحمل مسؤولية عملي وأحوّل الأفكار إلى برمجيات فعالة وأستخدم المنتجات المنشورة لإثبات قدراتي.",
+    projects_title:"مشاريع مختارة",
+    proj1_title:"DNS Changer", proj1_tag:"· تطبيق أندرويد منشور",
+    proj1_meta:"Java · Android SDK · XML",
+    proj1_body:"طوّرت وصنت تطبيق تغيير DNS لأندرويد. عملت على واجهة المستخدم وتدفق الاتصال وتحسينات الأداء وتحديثات الإصدار، وأدرت نشر التطبيق عبر متجر أندرويد.",
+    proj1_link:"عرض DNS Changer على مایکت",
+    proj2_title:"WhatsChat", proj2_tag:"· مشروع منشور / قيد الصيانة",
+    proj2_meta:"أندرويد · Java · XML · PHP · MySQL",
+    proj2_body:"طوّرت تطبيق تواصل اجتماعي ودردشة مع ملفات تعريف المستخدمين وميزات التفاعل. بنيت ودمجت وظائف الخلفية باستخدام PHP وMySQL ونقاط نهاية API، وعملت على تدفقات الحساب وميزات الدردشة والعملات الافتراضية والصيانة المستمرة.",
+    proj2_link:"الأعمال وأدلة المشاريع",
+    proj3_title:"Qoiz", proj3_tag:"· قيد التطوير",
+    proj3_meta:"أندرويد · Java · PHP · MySQL · REST API",
+    proj3_body:"أبني منصة اختبارات ومسابقات مع دوريات ولوحات صدارة وتحديات قائمة على الأسئلة. أطوّر ميزات عميل أندرويد وأدمجها مع خلفية PHP/MySQL، بما في ذلك إدارة المسابقات ومجموعات المستخدمين ومفاهيم معارك الأسئلة متعددة اللاعبين.",
+    proj3_link:"الأعمال وأدلة المشاريع",
+    work_title:"الخبرة العملية",
+    work_role:"مطور برمجيات مستقل · عمل حر",
+    work_meta:"ديسمبر ٢٠٢٣ – حتى الآن · تطوير منتجات مستقل",
+    work_li1:"تصميم وتطوير واختبار وصيانة تطبيقات أندرويد باستخدام Java وتخطيطات XML.",
+    work_li2:"تطوير خدمات الخلفية وتكامل البيانات باستخدام PHP وMySQL وREST APIs.",
+    work_li3:"البحث المستقل عن الحلول التقنية والتحسين المستمر للمنتجات الحالية.",
+    work_li4:"إدارة تنفيذ المنتج واستكشاف الأخطاء وإصدارات النشر والصيانة المستمرة.",
+    edu_title:"التعليم",
+    edu_degree:"شهادة الثانوية العامة – العلوم التجريبية",
+    edu_meta:"٢٠١٨ – ٢٠٢٢ · ثانوية الإمام الخميني · إيران",
+    edu_body:"أكملت التعليم الثانوي في مسار العلوم التجريبية.",
+    evidence_title:"الأعمال وأدلة المشاريع",
+    evidence_body:"يحتوي موقع محفظة أعمالي على معلومات حول المشاريع والمنتجات الرقمية التي طورتها.",
+    evidence_li1:"المحفظة الكاملة – Plugin Nova",
+    evidence_li2:"DNS Changer – صفحة مایکت",
+    evidence_li3:"مستودع ملف جيت هاب",
+    objective_title:"الهدف المهني",
+    objective_body:"أبحث عن فرص للمساهمة في مشاريع البرمجيات والتكنولوجيا في بيئة دولية، والتعاون مع فرق التطوير، ومواصلة بناء منتجات رقمية مفيدة.",
+    note:"سيرة ذاتية احترافية · يرجى التأكد من دقة جميع البيانات الشخصية وحالات المشاريع قبل الإرسال."
+  }
+};
 
-<section class="section">
-<h2>Professional Objective</h2>
-<p>Seeking opportunities to contribute to software and technology projects in an international environment, collaborate with development teams and continue building useful digital products.</p>
-</section>
-<p class="note">Professional CV · Please ensure all personal details and project statuses are accurate before submitting.</p>
-</main>
-</div>
+/* ================== LOGIC ================== */
+const html = document.documentElement;
+const themeToggle = document.getElementById('themeToggle');
+const langSelect  = document.getElementById('langSelect');
+
+function setTheme(theme){
+  if (theme === 'dark') html.setAttribute('data-theme','dark');
+  else html.removeAttribute('data-theme');
+  localStorage.setItem('cv-theme', theme);
+  themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+function setLang(lang){
+  const dict = i18n[lang];
+  if (!dict) return;
+  html.setAttribute('lang', lang);
+  html.setAttribute('dir', (lang === 'fa' || lang === 'ar') ? 'rtl' : 'ltr');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+
+  document.title = dict.name + ' | ' + dict.role;
+  localStorage.setItem('cv-lang', lang);
+  langSelect.value = lang;
+}
+
+/* Init */
+setTheme(localStorage.getItem('cv-theme') || 'light');
+setLang(localStorage.getItem('cv-lang') || 'en');
+
+/* Events */
+themeToggle.addEventListener('click', () => {
+  const cur = html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+});
+langSelect.addEventListener('change', e => setLang(e.target.value));
+</script>
 </body>
 </html>

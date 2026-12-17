@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Hossein Deghani | Software Developer</title>
+<style>
+:root{--ink:#172033;--muted:#65718a;--accent:#6652d9;--line:#e4e8f0;--soft:#f4f5fa}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ecf3;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.48}
+.toolbar{max-width:980px;margin:20px auto 10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.toolbar button,.upload-label{border:0;border-radius:9px;padding:11px 17px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.toolbar button.secondary,.upload-label{background:#202a40}
+#photoInput{display:none}
+.tip{text-align:center;color:#515d73;font-size:13px;margin:0 auto 14px;padding:0 12px}
+.sheet{width:210mm;min-height:297mm;margin:0 auto 28px;background:#fff;box-shadow:0 8px 35px #202a4022;display:grid;grid-template-columns:31% 69%}
+.sidebar{background:var(--soft);padding:26px 21px}
+.main{padding:29px 29px 25px}
+.photo-wrap{width:132px;height:150px;margin:0 auto 18px;border-radius:12px;overflow:hidden;background:#dfe3ed;border:3px solid white;display:flex;align-items:center;justify-content:center;color:#65718a;text-align:center;font-size:12px}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;display:none}
+h1{font-size:27px;line-height:1.12;margin:0 0 7px;letter-spacing:-.4px}
+.role{font-size:14px;color:var(--accent);font-weight:700;margin-bottom:16px}
+.intro{font-size:12.2px;color:#3e4960;margin:0 0 18px}
+h2{font-size:12.5px;text-transform:uppercase;letter-spacing:1.05px;color:var(--accent);margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.sidebar h2{margin-top:16px}
+p{margin:0 0 7px}
+.small{font-size:10.8px;color:#455169;overflow-wrap:anywhere}
+.contact-item{margin-bottom:8px}
+.contact-item strong{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.7px;color:#778198;margin-bottom:2px}
+.skill-group{margin-bottom:9px}
+.skill-group strong{font-size:10.8px;display:block;margin-bottom:2px}
+.skill-group p{font-size:10.7px;color:#455169}
+ul{padding-left:16px;margin:4px 0 8px}
+li{font-size:10.8px;margin:0 0 3px;color:#3e4960}
+.section{margin-bottom:12px}
+.section h3{font-size:13px;margin:0 0 2px}
+.meta{font-size:10.4px;color:var(--muted);font-weight:700;margin-bottom:5px}
+.project{margin-bottom:10px}
+.project p,.section p{font-size:10.9px;color:#3e4960}
+a{color:#5141bd;text-decoration:none;overflow-wrap:anywhere}
+.note{font-size:9px;color:#788298;margin-top:12px}
+@media(max-width:850px){.sheet{width:100%;min-height:0;grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.photo-wrap{grid-column:1/-1}.main{padding:22px}}
+@page{size:A4;margin:0}
+@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar,.tip{display:none!important}.sheet{width:210mm;min-height:297mm;margin:0;box-shadow:none;page-break-after:avoid}.sidebar{padding:24px 19px}.main{padding:26px 27px}a{color:inherit}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+<label class="upload-label" for="photoInput">Add your photo</label>
+<input id="photoInput" type="file" accept="image/*">
+<button onclick="window.print()">Save as PDF / Print</button>
+<button class="secondary" onclick="removePhoto()">Remove photo</button>
+</div>
+<p class="tip">Choose a profile photo, then select “Save as PDF / Print” and choose A4 paper. Your details are already filled in.</p>
+
+<div class="sheet">
+<aside class="sidebar">
+<div>
+<div class="photo-wrap"><span id="photoPlaceholder">PROFILE PHOTO</span><img id="profilePhoto" alt="Profile photo"></div>
+<h2>Contact</h2>
+<div class="contact-item"><strong>Email</strong><div class="small">ho3ein696h@gmail.com</div></div>
+<div class="contact-item"><strong>Phone</strong><div class="small">Available on request</div></div>
+<div class="contact-item"><strong>Location</strong><div class="small">Khorramabad, Iran</div></div>
+<div class="contact-item"><strong>Portfolio</strong><div class="small"><a href="https://pluginnowea.ir/products/">pluginnowea.ir/products</a></div></div>
+<div class="contact-item"><strong>GitHub</strong><div class="small"><a href="https://github.com/pluginNOWea">github.com/pluginNOWea</a></div></div>
+<div class="contact-item"><strong>LinkedIn</strong><div class="small"><a href="https://www.linkedin.com/in/mohammad-hossein-deghani696/">linkedin.com/in/mohammad-hossein-deghani696</a></div></div>
+<div class="contact-item"><strong>Instagram</strong><div class="small"><a href="https://www.instagram.com/pluginova_official/">@pluginova_official</a></div></div>
+</div>
+<div>
+<h2>Technical Skills</h2>
+<div class="skill-group"><strong>Mobile Development</strong><p>Java · Android SDK · XML Views · Android Studio</p></div>
+<div class="skill-group"><strong>Backend &amp; Data</strong><p>PHP · MySQL · SQLite · REST APIs · JSON</p></div>
+<div class="skill-group"><strong>Other</strong><p>Git · HTTP · Debugging · App Publishing</p></div>
+<h2>Core Strengths</h2>
+<ul><li>Self-directed learning</li><li>Independent product development</li><li>Problem solving and debugging</li><li>End-to-end app development</li></ul>
+<h2>Languages</h2>
+<p class="small"><b>Persian:</b> Native</p>
+<p class="small"><b>English:</b> Basic (self-assessed)</p>
+<p class="small"><b>Turkish:</b> Not specified</p>
+</div>
+</aside>
+
+<main class="main">
+<h1>Mohammad Hossein Deghani</h1>
+<div class="role">Self-Taught Android &amp; Software Developer</div>
+<p class="intro">A self-taught, achievement-oriented software developer focused on building practical Android products with Java and XML. I have independently taken software projects from idea to implementation, publication and ongoing improvement. My published work and project portfolio demonstrate persistence, ownership, problem-solving ability and a strong commitment to delivering real products.</p>
+
+<section class="section">
+<h2>Professional Profile</h2>
+<p>I am a self-taught software developer who has built practical skills through independent learning, consistent practice and delivering real applications. I developed my skills without formal university education by researching technical challenges, writing code, testing solutions and continuously improving my products. I take ownership of my work, turn ideas into functioning software and use published products to demonstrate my abilities.</p>
+</section>
+
+<section class="section">
+<h2>Selected Projects</h2>
+<div class="project">
+<h3>DNS Changer <span class="meta">· Published Android Application</span></h3>
+<div class="meta">Java · Android SDK · XML</div>
+<p>Developed and maintained an Android DNS changer application. Worked on the user interface, connection flow, performance improvements and release updates, and managed app publishing through an Android marketplace.</p>
+<p><a href="https://myket.ir/app/com.example.dnschanger2026Changer2026">View DNS Changer on Myket</a></p>
+</div>
+<div class="project">
+<h3>WhatsChat <span class="meta">· Published / Maintained Project</span></h3>
+<div class="meta">Android · Java · XML · PHP · MySQL</div>
+<p>Developed a social and chat application with user profiles and interaction features. Built and integrated backend functionality using PHP, MySQL and API endpoints, and worked on account flows, chat-related features, virtual coins and ongoing maintenance.</p>
+<p><a href="https://pluginnowea.ir/products/">Portfolio and project evidence</a></p>
+</div>
+<div class="project">
+<h3>Qoiz <span class="meta">· In Development</span></h3>
+<div class="meta">Android · Java · PHP · MySQL · REST API</div>
+<p>Building a quiz and competition platform with leagues, leaderboards and question-based challenges. Developing Android client features and integrating them with a PHP/MySQL backend, including competition management, user groups and multiplayer question-battle concepts.</p>
+<p><a href="https://pluginnowea.ir/products/">Portfolio and project evidence</a></p>
+</div>
+</section>
+
+<section class="section">
+<h2>Work Experience</h2>
+<h3>Independent Software Developer · Self-Employed</h3>
+<div class="meta">December 2023 – Present · Independent Product Development</div>
+<ul>
+<li>Design, develop, test and maintain Android applications using Java and XML layouts.</li>
+<li>Develop backend services and data integrations using PHP, MySQL and REST APIs.</li>
+<li>Research technical solutions independently and continuously improve existing products.</li>
+<li>Handle product implementation, troubleshooting, releases and ongoing maintenance.</li>
+</ul>
+</section>
+
+<section class="section">
+<h2>Education</h2>
+<h3>High School Diploma – Experimental Sciences</h3>
+<div class="meta">2018 – 2022 · Imam Khomeini High School · Iran</div>
+<p>Completed secondary education in the Experimental Sciences track.</p>
+</section>
+
+<section class="section">
+<h2>Portfolio &amp; Project Evidence</h2>
+<p>My portfolio website contains information about the projects and digital products I have developed.</p>
+<ul>
+<li><a href="https://pluginnowea.ir/products/">Complete portfolio – Plugin Nova</a></li>
+<li><a href="https://myket.ir/app/com.example.dnschanger2026Changer2026">DNS Changer – Myket listing</a></li>
+<li><a href="https://github.com/pluginNOWea/mohammad-hossein-deghani">GitHub profile repository</a></li>
+</ul>
+</section>
+
+<section class="section">
+<h2>Professional Objective</h2>
+<p>Seeking opportunities to contribute to software and technology projects in an international environment, collaborate with development teams and continue building useful digital products.</p>
+</section>
+<p class="note">Professional CV · Please ensure all personal details and project statuses are accurate before submitting.</p>
+</main>
+</div>
+
+<script>
+const input=document.getElementById('photoInput');
+const photo=document.getElementById('profilePhoto');
+const placeholder=document.getElementById('photoPlaceholder');
+let currentPhotoUrl=null;
+input.addEventListener('change',function(){
+ const file=this.files && this.files[0];
+ if(!file) return;
+ if(!file.type.startsWith('image/')){alert('Please choose an image file.');return;}
+ if(currentPhotoUrl) URL.revokeObjectURL(currentPhotoUrl);
+ currentPhotoUrl=URL.createObjectURL(file);
+ photo.src=currentPhotoUrl;
+ photo.style.display='block';
+ placeholder.style.display='none';
+});
+function removePhoto(){
+ if(currentPhotoUrl) URL.revokeObjectURL(currentPhotoUrl);
+ currentPhotoUrl=null; photo.removeAttribute('src'); photo.style.display='none';
+ placeholder.style.display='block'; input.value='';
+}
+</script>
+</body>
+</html>
